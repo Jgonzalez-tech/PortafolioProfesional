@@ -8,13 +8,4 @@ Dirección del repositorio: https://github.com/Jgonzalez-tech/PortafolioProfesio
 
 Rama de entrega: feature/portafolio-freelance-i18n
 Código fuente: carpeta /proyecto
-Imagen promocional: /promo.png
-
-Notas:
-- Reemplazar los placeholders de datos en proyecto/src/data/site.ts (WhatsApp y LinkedIn).
-- Reemplazar proyecto/public/images/freelance-web.svg con la imagen web freelance del curso.
-- CV freelance real: proyecto/public/cv/CV_ImagenWeb_ES.pdf y CV_ImagenWeb_EN.pdf (se descarga según el idioma seleccionado).
-- Reemplazar proyecto/public/projects/*.svg con capturas de los proyectos fullstack reales.
-- Configurar EmailJS en proyecto/.env (ver proyecto/.env.example).
-- Modo claro/oscuro disponible en el header y persistido en localStorage.
-- Generar la versión final de promo.png con IA antes de la exposición.
+Imagen promocional: /public/images/imagen-promocional-portafolio en .svg y .png(para crawlers sociales)

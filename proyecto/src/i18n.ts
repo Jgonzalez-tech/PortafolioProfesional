@@ -15,12 +15,29 @@ const normalizeLanguage = (language: string): 'es' | 'en' =>
 
 function applyDocumentLanguage(language: string) {
   const lang = normalizeLanguage(language)
-  document.documentElement.lang = lang
-  document.title = i18n.t('meta.title', { lng: lang })
+  const title = i18n.t('meta.title', { lng: lang })
+  const description = i18n.t('meta.description', { lng: lang })
 
-  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-  if (description) {
-    description.content = i18n.t('meta.description', { lng: lang })
+  document.documentElement.lang = lang
+  document.title = title
+
+  const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (descriptionTag) {
+    descriptionTag.content = description
+  }
+
+  const metaUpdates: Array<[string, string]> = [
+    ['meta[property="og:title"]', title],
+    ['meta[property="og:description"]', description],
+    ['meta[name="twitter:title"]', title],
+    ['meta[name="twitter:description"]', description],
+  ]
+
+  for (const [selector, content] of metaUpdates) {
+    const tag = document.querySelector<HTMLMetaElement>(selector)
+    if (tag) {
+      tag.content = content
+    }
   }
 }
 

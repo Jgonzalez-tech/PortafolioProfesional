@@ -41,7 +41,7 @@ El encabezado y el pie de página no cuentan como secciones.
 | ES ↔ EN | `src/i18n.ts` + `src/locales/{es,en}/translation.json` + switch en el header |
 | 2 espacios digitales | GitHub y LinkedIn en `src/data/site.ts` |
 | Enlace remoto | `.github/workflows/deploy.yml` (GitHub Pages) |
-| Promo | `promo.png` en la raíz |
+| Promo | `/public/images/imagen-promocional-portafolio` en .svg y .png |
 | Entrega | `entrega.txt` en la raíz |
 
 ## Arranque local
@@ -49,7 +49,6 @@ El encabezado y el pie de página no cuentan como secciones.
 ```bash
 cd proyecto
 npm install
-cp .env.example .env   # completa tus claves de EmailJS
 npm run dev
 ```
 
@@ -59,17 +58,3 @@ Build y lint:
 npm run build
 npm run lint
 ```
-
-## Placeholders pendientes
-
-Antes de publicar, reemplaza:
-
-- `proyecto/src/data/site.ts`: confirma el número completo de WhatsApp y la URL real de LinkedIn (correo y GitHub ya están tomados de tus documentos).
-- `proyecto/public/images/freelance-web.svg`: imagen web freelance creada en el curso.
-- `proyecto/public/cv/CV_ImagenWeb_ES.pdf` y `CV_ImagenWeb_EN.pdf`: perfiles freelance reales en español e inglés.
-- `proyecto/public/projects/*.svg`: capturas reales de tus proyectos fullstack.
-- `proyecto/.env`: credenciales de EmailJS.
-- `promo.png`: imagen promocional definitiva.
-- `entrega.txt`: URL final del sitio publicado.
-
-El formulario no simula envíos: si EmailJS no está configurado, muestra un mensaje claro y deriva al WhatsApp.
